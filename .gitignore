@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+.openai/
+.railway/
+*.mp4
+*.log
+__pycache__/

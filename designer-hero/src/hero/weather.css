@@ -1,0 +1,230 @@
+.poster[data-weather] {
+  --cloud: min(33cqh, 36cqw);
+  --ceiling: max(12cqh, calc(var(--button) + 5.7cqh));
+  --floor: calc(var(--ledge, 0px) + var(--figure));
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(#c0e0f8, #eaf3f4 26%, var(--paper) 52%);
+}
+.sky::before, .sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .65s;
+}
+.sky::before {
+  background: radial-gradient(ellipse at 50% 80%, #f0efe2, transparent 70%),
+              linear-gradient(#8698b7, #a5b6d0 30%, #cbd6df);
+}
+.sky::after {
+  background: repeating-conic-gradient(from 6deg at 74% 18%, #ffcd5028 0 9deg, transparent 10deg 20deg),
+              linear-gradient(#ffda79, #fff4bb 35%, var(--paper));
+}
+:is([data-weather="rain"], [data-weather="zap"]) .sky::before,
+[data-weather="sun"] .sky::after { opacity: 1 }
+.wisp {
+  position: absolute;
+  transition: translate .71s ease-in;
+  animation: drift 8s ease-in-out infinite alternate;
+  filter: drop-shadow(0 5px 8px #4871a72b);
+}
+.wisp-left { top: 10.4%; width: min(19cqw,26cqh); left: -7%; scale: -1 1 }
+.wisp-right { top: 17%; right: -5%; width: min(23cqh,14cqw); animation-delay: -3s }
+[data-weather]:not([data-weather="clear"]) .wisp-left { translate: -160% -12% }
+[data-weather]:not([data-weather="clear"]) .wisp-right { translate: 160% -12% }
+@keyframes drift { from { transform: translate(-6%, -6%) } to { transform: translate(10%, 6%) } }
+.weather-control {
+  position: absolute;
+  z-index: 3;
+  left: 80%;
+  top: 11cqh;
+  width: min(16cqw, 26cqh);
+  aspect-ratio: 2.45;
+  translate: -50% 0;
+  border-radius: 45%;
+  min-height: 42px;
+}
+.weather-control[aria-disabled=true] { cursor: wait }
+.weather-control > img, .puffs, .puffs img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.weather-control > img[hidden] { display: none }
+.weather-control > img, .puffs { transition: scale .25s var(--bounce) }
+.puffs {
+  filter: drop-shadow(2px 6px 6px #18396130);
+  animation: bob 4s ease-in-out infinite alternate;
+}
+.puffs img:first-child { clip-path: inset(0 49% 0 0) }
+.puffs img:last-child { clip-path: inset(0 0 0 50%) }
+.puffs img { object-fit: contain }
+@keyframes bob {
+  from { transform: translate(-5%, -4%) rotate(-3deg) }
+  to { transform: translate(4%, 4%) rotate(2deg) }
+}
+@media (hover: hover) {
+  .weather-control:hover :is(.puffs,.angry,.sun) { scale: 1.09 }
+}
+.weather-control:active :is(.puffs,.angry,.sun) { scale: .88 }
+.weather-hint {
+  font: 700 clamp(17px,calc(1.95 * var(--unit)),42px)/1 var(--hand);
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  position: absolute;
+  top: 47%;
+  right: 100%;
+  rotate: -8deg;
+  display: flex;
+  align-items: flex-start;
+  gap: .25em;
+}
+.weather-hint svg { margin-top: .5em; width: 1.9em }
+.poster:is([data-weather="rain"],[data-weather="zap"]) {
+  --figure: min(60cqh,54cqw);
+}
+:is([data-weather="rain"],[data-weather="zap"]) .weather-control {
+  width: var(--cloud);
+  top: var(--ceiling);
+  left: 50%;
+  aspect-ratio: 2;
+}
+[data-weather]:not([data-weather="clear"]) .puffs { visibility: hidden }
+[data-weather="rain"] .puffs img { animation: part .68s ease-in both }
+[data-weather="rain"] .puffs img:last-child { --exit: 1 }
+@keyframes part {
+  from { visibility: visible; transform: translateX(0) scale(.8) }
+  to { visibility: hidden; transform: translateX(calc(var(--exit, -1) * 166%)) rotate(13deg); opacity: 0 }
+}
+.angry {
+  filter: drop-shadow(2px 6px 5px #13204355);
+  animation: gather .65s steps(9) backwards, grumble 1.7s .65s ease-in-out infinite alternate;
+}
+@keyframes gather {
+  0% { transform: translateY(-100%) scale(.12) }
+  65% { transform: translateY(8%) scale(1.15,.88) }
+}
+@keyframes grumble { to { transform: translateY(-4%) rotate(3deg) } }
+[data-weather="rain"] .weather-hint {
+  right: auto;
+  left: 105%;
+  rotate: 8deg;
+  top: 22%;
+  flex-direction: row-reverse;
+  animation: speak .3s .65s backwards;
+}
+[data-weather="rain"] .weather-hint svg { scale: -1 1 }
+[data-weather="rain"] .figure { filter: grayscale(1) }
+:is([data-weather="rain"],[data-weather="zap"]) :is(.rays,.stars) { visibility: hidden }
+.shower, .bolt {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  left: 50%;
+  translate: -50%;
+  top: calc(var(--ceiling) + var(--cloud)*.41);
+  width: calc(var(--figure)*.6);
+  height: auto;
+}
+.shower {
+  height: calc(100% - var(--ceiling) - var(--cloud)*.41 - var(--floor) + var(--figure)*.13);
+  animation: downpour .38s .45s backwards;
+}
+@keyframes downpour { from { clip-path: inset(0 0 100%) } to { clip-path: inset(0) } }
+.bolt {
+  height: calc(100% - var(--ceiling) - var(--cloud)*.41 - var(--floor) + var(--figure)*.037);
+  overflow: visible;
+  stroke-width: 6;
+  stroke-linejoin: bevel;
+  animation: jolt .24s steps(3) infinite alternate;
+}
+.bolt, .electric {
+  fill: none;
+  stroke: #ffe514;
+  filter: drop-shadow(0 0 3px #ffbd00) drop-shadow(0 0 9px #fff600);
+}
+.bolt path + path { stroke: #ffffec; stroke-width: 2.4 }
+@keyframes jolt { to { transform: skew(9deg) scaleX(.85) } }
+.electric {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: visible;
+  stroke-width: 5;
+  stroke-linejoin: miter;
+  animation: jitter .26s steps(3) alternate infinite;
+}
+@keyframes jitter {
+  0% { transform: scale(1.02,.92) rotate(5deg) }
+  45% { transform: scale(.96,1.05) rotate(-6deg) }
+  100% { transform: scale(1.05) rotate(2deg) }
+}
+.figure.charged { animation: buzz .23s steps(4) infinite }
+@keyframes buzz {
+  0%,100% { transform: translate(-.5%,1.8%) rotate(-1.7deg) }
+  40% { transform: translate(.9%,1.5%) rotate(1.6deg) }
+  75% { transform: translate(-1%,.8%) }
+}
+.charged > img {
+  --rim: calc(var(--figure)*.008);
+  filter: drop-shadow(var(--rim) 0 #ffed00) drop-shadow(var(--back) 0 #ffed00)
+          drop-shadow(0 var(--back) #ffed00) drop-shadow(0 0 7px #ffdf00);
+}
+.charged > img.xray {
+  filter: grayscale(1) sepia(1) saturate(3);
+  opacity: .14;
+
+  animation: xray 1.06s steps(10) both;
+}
+@keyframes xray {
+  0% { clip-path: inset(0); opacity: .9 }
+  32% { clip-path: inset(100% 0 0); opacity: .72 }
+  33%,81% { clip-path: inset(0); opacity: .13 }
+  100% { clip-path: inset(0); opacity: .66 }
+}
+[data-weather="sun"] .weather-control {
+  width: min(18cqh, 19cqw);
+  left: 74%;
+  top: 9.5cqh;
+  aspect-ratio: 1;
+}
+.sun { animation: sunrise .82s var(--bounce), sunny 4s .82s infinite alternate ease-in-out }
+@keyframes sunrise { from { transform: translate(-90%,120%) rotate(-100deg) scale(.1) } }
+@keyframes sunny { to { transform: rotate(19deg) } }
+@container landing (aspect-ratio < 9/10) or (width < 590px) {
+  .poster[data-weather] {
+    --ceiling: max(16.5cqh, calc(2*var(--button) + 6cqh));
+    --cloud: min(24cqh, 48cqw);
+  }
+  .weather-control { width: min(32cqw, 19cqh); top: var(--ceiling); left: 83% }
+  .wisp-left { top: 19%; left: -11%; width: 30cqw }
+  .wisp-right { right: -10%; top: 22%; width: 22cqw }
+  .poster:is([data-weather="rain"],[data-weather="zap"]) { --figure: min(47cqh, 108cqw) }
+  :is([data-weather="rain"],[data-weather="zap"]) .qualifier,
+  :is([data-weather="clear"],[data-weather="sun"]) .weather-hint { display: none }
+  [data-weather="rain"] .weather-hint { flex-direction: column-reverse; top: 2%; gap: 0; font-size: min(5.5cqw,3cqh) }
+  [data-weather="rain"] .weather-hint svg { margin-top: 0 }
+  [data-weather="sun"] .weather-control { left: 81%; width: min(22cqw,11cqh); top: var(--ceiling) }
+  .poster:has(.bubble) .weather-control { visibility: hidden }
+}
+@container landing (height < 570px) and (width >= 590px) and (aspect-ratio >= 9/10) {
+  [data-weather="clear"] .weather-control { top: 12.5cqh }
+  [data-weather="clear"] .weather-hint { top: 37% }
+}
+[data-weather="sun"] .weather-hint { top: 28% }
+@container landing (aspect-ratio < 9/10) or (width < 590px) {
+  .sky::after { background-size: 110% 100% }
+}
+@container landing (height < 640px) and (width < 590px) {
+  .poster[data-weather] { --ceiling: calc(2*var(--button) + 5.5cqh); --cloud: min(21cqh, 42cqw) }
+  [data-weather="clear"] .weather-control { width: 26cqw; top: var(--ceiling) }
+  .headline { top: 28cqh; height: 17cqh }
+  .qualifier { font-size: min(7cqw, 3.9cqh) }
+}

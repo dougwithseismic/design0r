@@ -1,0 +1,85 @@
+.gull {
+  --altitude: 15cqh;
+  --bird: clamp(46px, 10.2cqh, 9.5cqw);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.flight {
+  position: absolute;
+  top: var(--altitude);
+  left: 0;
+  width: 100%;
+  animation: cruise 15s linear infinite;
+}
+@keyframes cruise {
+  from, to { transform: translate(-9%,0) }
+  14% { transform: translate(3%,1cqh) }
+  26% { transform: translate(17%,-1.7cqh) }
+  45% { transform: translate(60%,-7cqh) }
+  45.01% { transform: translate(-60%,-7cqh) }
+  66% { transform: translate(-38%, -3.2cqh) }
+  85% { transform: translate(-21%, -3.8cqh) }
+}
+.seagull {
+  position: absolute;
+  left: 50%;
+  translate: -50% -53%;
+  width: var(--bird);
+  aspect-ratio: 1;
+  pointer-events: auto;
+  border-radius: 40%;
+  transition: scale .3s var(--bounce);
+}
+.seagull span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 2px #344b7033);
+  background: url("/clay/gull.webp") no-repeat;
+  background-size: 200% 200%;
+  animation: flap .72s steps(1) infinite, soar 1.8s ease-in-out infinite alternate;
+}
+@keyframes flap {
+  0%, 100% { background-position: 0 0 }
+  18%, 83% { background-position: 100% 0 }
+  33%, 65% { background-position: 0 100% }
+  48% { background-position: 100% 100% }
+}
+@keyframes soar { to { transform: translateY(7%) rotate(5deg) } }
+@media (hover:hover) {
+  .seagull:hover { scale: 1.24 }
+}
+.flight:has(:focus-visible) { animation: none }
+.gull[data-action="aim"] .flight { animation: aim .48s cubic-bezier(.16,.71,.36,1) both }
+@keyframes aim { from { transform: translateX(var(--from)) } to { transform: translateX(0) } }
+.gull[data-action="drop"] .flight { animation: none }
+.gull[data-action="drop"] .seagull { rotate: 18deg; scale: 1.24 }
+.gull[data-action="leave"] .flight { animation: escape-bird 2.2s ease-in forwards }
+@keyframes escape-bird { to { transform: translate(64%, -15cqh) } }
+.guano, .guano::before, .guano::after {
+  border-radius: 40% 66% 53% 55%;
+  background: radial-gradient(ellipse at 38% 27%, white 5%, #fffcf4 36%, #b8aba6 85%);
+  box-shadow: 0 2px 3px #31284450;
+}
+.guano {
+  position: absolute;
+  top: calc(var(--altitude) + var(--bird)*.16);
+  left: calc(50% - var(--bird)*.18);
+  width: calc(var(--bird)*.21);
+  aspect-ratio: .74;
+  animation: plummet .46s cubic-bezier(.41,.05,.97,.45) both;
+}
+.guano::before, .guano::after { content: ""; position: absolute; width: 56%; height: 54%; bottom: 69%; left: 8% }
+.guano::after { bottom: 162%; scale: .58; left: 46% }
+@keyframes plummet {
+  0% { transform: scale(.2) }
+  100% { top: calc(100% - var(--floor)); left: 50%; transform: scale(1.5) }
+}
+@container landing (aspect-ratio < 9/10) or (width < 590px) {
+  .gull { --altitude: calc(var(--ceiling) + 1.8cqh); --bird: clamp(43px, 14cqw, 7cqh) }
+  .gull[data-action="fly"] .flight { clip-path: inset(-8cqh 30% -8cqh 9%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gull[data-action="leave"] { visibility: hidden }
+}

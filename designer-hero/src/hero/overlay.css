@@ -1,0 +1,294 @@
+.overlay {
+  background: transparent;
+  color: var(--ink);
+  padding: 38px 20px;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.overlay[open] { display: flex }
+.overlay::backdrop {
+  background: #1715129c;
+  backdrop-filter: blur(7px);
+}
+.sheet {
+  position: relative;
+  margin: auto;
+  isolation: isolate;
+  width: min(460px, 100%);
+  border: 2px solid;
+  box-shadow: 6px 7px var(--ink), 0 25px 48px #0005;
+  background: var(--paper);
+  animation: pop-in .38s cubic-bezier(.16,1.52,.46,1);
+}
+.sheet article { padding: clamp(24px, 5vw, 42px) }
+@keyframes pop-in {
+  from { transform: translateY(28px) scale(.8) rotate(-8deg); opacity: .1 }
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-weight: 850;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.eyebrow img { width: 28px }
+.close {
+  position: absolute;
+  z-index: 1;
+  top: -16px;
+  right: -12px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid;
+  background: #fff;
+  box-shadow: 2px 3px var(--ink);
+  transition: transform .24s;
+}
+.close:hover { transform: rotate(12deg) scale(1.09); background: var(--yellow) }
+.action {
+  font-size: 16px;
+  letter-spacing: -.025em;
+  font-weight: 850;
+  padding: 12px 24px;
+  background: var(--yellow);
+  display: block;
+  margin-inline: auto;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  font-weight: 800;
+}
+.controls button:not(.action) {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+}
+.controls button:not(.action):hover { background: #0001 }
+.sheet--resume { width: min(485px, 100%); rotate: -1deg }
+.resume h2, .offer h2 {
+  font: 400 clamp(58px, 13vw, 84px)/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+  margin-top: 21px;
+}
+.position {
+  display: inline-block;
+  color: var(--red);
+  rotate: -4deg;
+  margin: -5px 0 14px;
+  font: 400 clamp(20px, 5vw, 26px)/1.15 var(--marker);
+  letter-spacing: -.06em;
+}
+.experience { margin: 6px 0 24px; font-size: 15px; line-height: 1.35; letter-spacing: -.02em }
+.experience h3 {
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  border-top: 2px solid;
+  padding-top: 11px;
+  margin: 16px 0 6px;
+  font-size: 14px;
+  font-weight: 950;
+}
+.experience b { font-weight: 800 }
+.experience p:has(b) { margin: 10px 0 3px }
+.experience span { font-size: 12px; font-weight: 650; white-space: nowrap; margin-left: 4px }
+.footnote { font: 700 20px/1.1 var(--hand); margin-top: 14px; letter-spacing: -.02em }
+
+.sheet--photos {
+  width: min(430px, 100%);
+  background: #fffefa;
+  rotate: 2deg;
+}
+.sheet .photos { padding: clamp(14px, 3.4vw, 22px) }
+.photo { background: var(--yellow); overflow: hidden }
+.photo:has(img[src*="tomato"]) { background: #ff8874 }
+.photo:has(img[src*="pie"]) { background: #91cdec }
+.photo:has(img[src*="duck"]) { background: #a7d379 }
+.photo:has(img[src*="intern"]) { background: white }
+.photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: bottom;
+  padding: 5% 2% 0;
+  animation: develop .54s;
+}
+.photo p {
+  background: #fffefa;
+  padding: 14px 0;
+  font: 700 clamp(24px, 6vw, 32px)/1 var(--hand);
+  letter-spacing: -.035em;
+  text-align: center;
+}
+@keyframes develop { from { filter: brightness(4) } }
+.photos .controls { gap: 4px; font-size: 15px; letter-spacing: -.02em }
+.photos a { margin-left: auto; color: var(--ink); text-underline-offset: 3px }
+.photos a:hover { color: var(--red) }
+
+.sheet--spotify { background: #8add87; border-radius: 25px }
+.player .eyebrow { margin-bottom: 32px }
+.album {
+  position: relative;
+  width: 70%;
+  margin: 0 0 24px 1%;
+  aspect-ratio: 1;
+  background: #fa472e;
+  isolation: isolate;
+  outline: 2px solid;
+  rotate: -4deg;
+}
+.album img { position: absolute; width: 84%; bottom: 0; left: 9% }
+.album span {
+  position: absolute;
+  color: var(--yellow);
+  font: 400 clamp(22px, 6vw, 39px)/.95 var(--marker);
+  letter-spacing: -.085em;
+  text-shadow: 2px 2px var(--ink);
+  rotate: -8deg;
+  top: 4%;
+  left: 4%;
+}
+.vinyl {
+  position: absolute;
+  inset: 2%;
+  z-index: -1;
+  translate: 43%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ink) 3%, var(--yellow) 3.5% 25%, #0000 25.5%),
+    repeating-radial-gradient(circle, #0003 0px, #0005 1px, #0000 2px, #0000 4px),
+    conic-gradient(#101010, #484848 8%, #101010 17% 48%, #555 58%, #101010 66%);
+}
+.album::before { content: ""; position: absolute; inset: 0; background: inherit }
+.playing .vinyl { animation: spin 3s linear infinite }
+@keyframes spin { to { rotate: 360deg } }
+.track { font-size: clamp(21px, 5.2vw, 28px); letter-spacing: -.06em; font-weight: 950; line-height: 1.1 }
+.artist { font-size: 16px; font-weight: 820; margin-top: 6px; letter-spacing: -.025em }
+.artist span { font-weight: 570 }
+.scrub { background: #15161244; height: 5px; border-radius: 9px; margin: 16px 0 22px }
+.scrub div { background: var(--ink); height: 100%; transform-origin: left; border-radius: inherit; animation: progress linear }
+@keyframes progress { from { scale: 0 1 } }
+.player .action { width: 121px; margin: 0 }
+.muted { margin-top: 18px; font-size: 14px; text-align: center }
+.offer { text-align: center; font-size: 19px; line-height: 1.36; letter-spacing: -.025em }
+.offer .eyebrow { justify-content: center; font-size: 10px }
+.offer h2 { margin: 20px 0; rotate: -3deg; color: var(--red) }
+.offer dl {
+  margin: 22px 0 28px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  text-align: left;
+  font-size: 16px;
+  gap: 8px;
+  border-block: 2px dashed;
+  padding: 17px 0;
+}
+.offer dd { text-align: right; font-weight: 850; margin: 0 }
+.staff img {
+  margin: 0 auto -8px;
+  width: 48%;
+  background: #9ed5ff;
+  padding-top: 10px;
+  border: 2px solid;
+}
+.staff p {
+  rotate: -6deg;
+  background: var(--yellow);
+  width: fit-content;
+  margin: 0 auto;
+  padding: 4px 11px;
+  font: 700 26px/1 var(--hand);
+}
+.barcode {
+  margin: 24px auto;
+  height: 25px;
+  width: 160px;
+  background: repeating-linear-gradient(to right,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 13px,transparent 13px 15px);
+}
+
+.night {
+  padding: 0;
+  background: #06060b;
+  container: landing / size;
+}
+.lights {
+  width: 100%;
+  background: radial-gradient(ellipse at 50% 110%, #162857 0%, #06060b 64%);
+  outline: none;
+  color: #d3ddff;
+}
+.laptop {
+  width: 100%;
+  mask-image: radial-gradient(ellipse at 50% 100%, #000 10%, transparent 76%);
+  filter: grayscale(1) brightness(1.7);
+  mix-blend-mode: luminosity;
+  animation: laptop 2.4s ease-in both;
+}
+@keyframes laptop {
+  0%, 50%, 61% { opacity: 0 }
+  55% { opacity: .35 }
+  100% { opacity: .8 }
+}
+.eyes--night .eye {
+  background: #fffef5;
+  box-shadow: 0 0 24px #dce5ff75;
+  animation: blink 4s infinite;
+}
+.eyes--night .eye::before { display: none }
+.eyes--night .eye i { clip-path: circle(23%); background: #0c0b10 }
+@keyframes blink {
+  0%, 44%, 48%, 86%, 90%, 94%, 100% { scale: 1 .8 }
+  46%, 88%, 92% { scale: 1 .04 }
+}
+.lights > span {
+  position: absolute;
+  bottom: 4%;
+  inset-inline: 0;
+  font: 700 clamp(24px, 3vw, 40px)/1 var(--hand);
+}
+@media print {
+  .hero:has(.resume) > .poster, .resume .action, .overlay .close { display: none }
+  .overlay[open] { display: block; position: static; padding: 0 }
+  .overlay::backdrop { background: white }
+  .sheet--resume { box-shadow: none; rotate: 0deg; border: 0; width: auto }
+  .sheet::after { display: none }
+}
+.sheet--spotify::after { border-radius: inherit }
+.night .stage { animation: none }
+@container landing (aspect-ratio < 9/10) or (width < 590px) {
+  .night .stage { bottom: 0 }
+}
+
+.sheet--invoice { width: min(390px,100%); rotate: -2deg; background: #fffef6 }
+.invoice { font: 600 clamp(13px,3.8vw,16px)/1.6 ui-monospace, monospace }
+.invoice h2 { margin-top: 20px; letter-spacing: -.05em }
+.invoice dl { display: grid; grid-template-columns: 1fr auto; border-top: 2px dashed; padding-top: 12px }
+.invoice dd { margin: 0; text-align: right }
+.invoice dl :nth-last-child(-n+2) { border-top: 2px dashed; margin-top: 12px; padding-top: 12px }
+.invoice p {
+  margin: 25px auto 34px;
+  color: var(--red);
+  font: 400 clamp(18px, 5vw, 25px)/1.2 var(--marker);
+  text-align: center;
+  width: fit-content;
+  padding: 6px 12px;
+  border: 3px double;
+  rotate: -8deg;
+}
+.invoice .action { font-family: "DM Sans Variable", sans-serif; font-size: 15px }
